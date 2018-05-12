@@ -1,2 +1,2 @@
 ***
-everiToken Group 2018
+© 2018 everiToken
