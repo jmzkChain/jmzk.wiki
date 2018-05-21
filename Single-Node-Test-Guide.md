@@ -20,7 +20,7 @@ This will fetch `evt` and submodules as well.
 5. You need to compile and install `secp256k1-zkp`, you can clone repo from here: https://github.com/cryptonomex/secp256k1-zkp.git
 6. You need to compile and install `gflags`, you can clone repo from here:  https://github.com/gflags/gflags.git, and you can build dynamic library instead of static library:
 ```
-cmake /path/to/gflags -DBUILD_SHARED_LIBS=ON
+cmake /path/to/gflags
 ```
 
 After build all these libraries above, you can then build `evt`.
