@@ -174,7 +174,7 @@ You will get the ouput like this:
 
 You can now query the domain you just created!
 ```
-./evtc -u http://hk0.test.everitoken.io:8801 get domain cookie
+./evtc -u http://testnet1.everitoken.io:8888 get domain cookie
 ```
 This will get:
 ```
@@ -249,7 +249,7 @@ Save as `g.json` file, and it defines a simple group, with height of group-tree 
 
 You can create this group by typing:
 ```
-./evtc -u http://hk0.test.everitoken.io:8801 group create g.json
+./evtc -u testnet1.everitoken.io:8888 group create g.json
 ```
 You will see output:
 ```
@@ -326,11 +326,11 @@ You will see output:
 ```
 Then you will query this group by `group id`:
 ```
-./evtc -u http://hk0.test.everitoken.io:8801 get group 5jxXvjJ5MkAJ5NzRsa9emL
+./evtc -u http://testnet1.everitoken.io:8888 get group 5jxXvjJ5MkAJ5NzRsa9emL
 ```
 or by `group key`
 ```
-./evtc -u http://hk0.test.everitoken.io:8801 get group -k EVT6MRyAjQq8ud7hVNYcfnVPJqcVpscN5So8BhtHuGYqET5GDW5CV
+./evtc -u http://testnet1.everitoken.io:8888 get group -k EVT6MRyAjQq8ud7hVNYcfnVPJqcVpscN5So8BhtHuGYqET5GDW5CV
 ```
 This will ouput:
 ```
@@ -398,13 +398,13 @@ For example we want to update the `issue` permission. We also defines it in json
 Save it as ip.json
 And type:
 ```
-./evtc -u http://hk0.test.everitoken.io:8801 domain update cookie -i ip.json
+./evtc -u http://testnet1.everitoken.io:8888 domain update cookie -i ip.json
 ```
 This will update the `issue` permission of the `cookie` domain.
 ## Issue Tokens and Transfer
 You can now issue some new tokens in `cookie` domain!
 ```
- ./evtc -u http://hk0.test.everitoken.io:8801 token issue cookie EVT546WaW3zFAxEEEkYKjDiMvg3CHRjmWX2XdNxEhi69RpdKuQRSK --names t1 t2 t3
+ ./evtc -u http://testnet1.everitoken.io:8888 token issue cookie EVT546WaW3zFAxEEEkYKjDiMvg3CHRjmWX2XdNxEhi69RpdKuQRSK --names t1 t2 t3
 ```
 This will issue three tokens, which named `t1`, `t2` and `t3`, in `test` domain. And owner of them is `EVT546WaW3zFAxEEEkYKjDiMvg3CHRjmWX2XdNxEhi69RpdKuQRSK`.
 ```
