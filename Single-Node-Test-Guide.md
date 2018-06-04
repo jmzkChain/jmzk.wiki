@@ -1,7 +1,7 @@
 # EVT Test Guide V2.0
 
 ## Fetch EVT Code
-Frist you need to fetch `evt` source code here: https://github.com/everitoken/evt, you can run:
+First you need to fetch `evt` source code here: https://github.com/everitoken/evt, you can run:
 ```
 git clone https://github.com/everitoken/evt
 git submodule update --init
