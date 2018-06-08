@@ -129,7 +129,7 @@ After all that work, you can send transaction definition using this API to the c
 Response:
 ```
 {
-  "digest": "d428b72824fa78ad37d778f3c30c9b60f0a759d41d1ea2b044d06fd02c9f4e0a"
+  "digest": "e58e12b2069e736b922c0e4a7eb39af477d000866b33f2ab899d5eacf832d4b"
 }
 ```
 This `digest` is also a 256-bits long binary data represented in hex format.
