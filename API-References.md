@@ -1,5 +1,5 @@
 ## GET /v1/chain/get_info
-When geting interactive with EVT, you need to get information about chain first. Call this API to get `chain_id`, `evt_abi_version` and many other properties of current chain state.
+When getting interactive with EVT, you need to get information about chain first. Call this API to get `chain_id`, `evt_abi_version` and many other properties of current chain state.
 
 For the `chain_id`, it's consisted of three parts splitting by `.`: `major version`, `minor version` and `patch version`. `major version` changes when there have been some break changes in API. And for `minor version`, it will be changed when some new APIs are added, but old APIs are not influenced. `patch version` is only for some bug-fixed changes.
 
@@ -34,7 +34,7 @@ In EVT, one transaction consists of multiple actions. Each action represents one
 To make it clearly, each action first has one field `name` which indicates its type. And `domain` and `key` fields specify where this action is applied to. More details will describe later.
 `data` field of an action defines the event details and according to the different type of actions(aka. different names), each action has its own specific structure of data, which is also named `abi`.
 
-This API is used to convert this abi formatted json data into binary data. And it also can be used to check if your input action data is well-formatted and correct. The `action` below is the name of one action and args is the data definations.
+This API is used to convert this abi formatted json data into binary data. And it also can be used to check if your input action data is well-formatted and correct. The `action` below is the name of one action and args is the data definitions.
 
 If request is valid then it will response with the binary data.
 
