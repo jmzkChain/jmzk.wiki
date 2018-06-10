@@ -1,4 +1,3 @@
-# ABI References
 ## Overview
 The ABI defines the application interface interactive with the blockchain. Applications can use JSON RPC to communicate with everiToken. For the API references, you can check this [document](https://github.com/everitoken/evt/wiki/API-References). This document will expand the details of `action` definition.
 
@@ -32,13 +31,14 @@ Before describing the ABI for each action, it's needed to introduce some base ty
 | uint128 | 128-bits unsigned integer | |
 | bytes | binary data represented in hex format | `0000abcd` represents for a 64-bits binary data |
 | string | UTF-8 encoding string |
-| public_key | ECC public key with `EVT` prefix | e.g. `EVT8MGU4aKiVzqMtWi9zLpu8KuTHZWjQQrX475ycSxEkLd6aBpraX` |
-| signature | ECC signature | e.g. `SIG_K1_JzrdhWW46N5nFUZzTUmhg2sK4nKNGktPz2UdRz9bSAP5pY4nhicKWCuo6Uc6U7KBBwD8VfjsSxzHWT87R41xMaubnzMq8w` |
+| public_key | ECC public key with `EVT` prefix | e.g. See __#1__ below |
+| signature | ECC signature | e.g. See __#2__ below |
 | name | A string encoded into a 64-bits value | Max length: 13 chars and value range: `[0-9a-z.]` |
 | name128 | A string encoded into a 128-bits value | Max length: 21 chars and value range: `[0-9A-Za-z.-]` |
 | authorizer_ref | Reference to a authorizer | Valid authorizer including an account, a group or special `OWNER` group |
-| group | Authorize group tree | See details below |
-
+| group | Authorize group tree | See `group` type section below |
+* __#1__: `EVT8MGU4aKiVzqMtWi9zLpu8KuTHZWjQQrX475ycSxEkLd6aBpraX`
+* __#2__: `SIG_K1_JzrdhWW46N5nFUZzTUmhg2sK4nKNGktPz2UdRz9bSAP5pY4nhicKWCuo6Uc6U7KBBwD8VfjsSxzHWT87R41xMaubnzMq8w`
 These are all the base types and ABIs are built on these types.
 
 ### `authorizer_ref` Type
