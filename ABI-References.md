@@ -39,6 +39,7 @@ Before describing the ABI for each action, it's needed to introduce some base ty
 | group | Authorize group tree | See `group` type section below |
 * __#1__: `EVT8MGU4aKiVzqMtWi9zLpu8KuTHZWjQQrX475ycSxEkLd6aBpraX`
 * __#2__: `SIG_K1_JzrdhWW46N5nFUZzTUmhg2sK4nKNGktPz2UdRz9bSAP5pY4nhicKWCuo6Uc6U7KBBwD8VfjsSxzHWT87R41xMaubnzMq8w`
+
 These are all the base types and ABIs are built on these types.
 
 ### `authorizer_ref` Type
