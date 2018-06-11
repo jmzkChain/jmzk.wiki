@@ -1,3 +1,4 @@
+# EVT API References
 ## GET /v1/chain/get_info
 When getting interactive with EVT, you need to get information about chain first. Call this API to get `chain_id`, `evt_abi_version` and many other properties of current chain state.
 
@@ -21,20 +22,9 @@ Response:
 ```
 
 ## POST /v1/chain/abi_json_to_bin
-In EVT, one transaction consists of multiple actions. Each action represents one event in the blockchain. The structure of an action is defined like below:
-```
-{
-    "name": "xxx",
-    "domain": "...",
-    "key": "...",
-    "data": { ... }
-}
-```
-
-To make it clearly, each action first has one field `name` which indicates its type. And `domain` and `key` fields specify where this action is applied to. More details will describe later.
-`data` field of an action defines the event details and according to the different type of actions(aka. different names), each action has its own specific structure of data, which is also named `abi`.
-
 This API is used to convert this abi formatted json data into binary data. And it also can be used to check if your input action data is well-formatted and correct. The `action` below is the name of one action and args is the data definitions.
+
+For the abi details, please check this [document](https://github.com/everitoken/evt/wiki/ABI-References)
 
 If request is valid then it will response with the binary data.
 
@@ -261,141 +251,5 @@ Response:
     ],
     "except": null
   }
-}
-
-Below are some actions' examples. You can query all the ABIs here: https://github.com/everitoken/evt/blob/master/libraries/chain/contracts/evt_contract_abi.cpp
-
-```
-## New Domains
-```
-{
-    "name": "test",
-    "issuer": "EVT8MGU4aKiVzqMtWi9zLpu8KuTHZWjQQrX475ycSxEkLd6aBpraX",
-    "issue": {
-        "name": "issue",
-        "threshold": 1,
-        "authorizers": [{
-            "ref": "[A] EVT8MGU4aKiVzqMtWi9zLpu8KuTHZWjQQrX475ycSxEkLd6aBpraX",
-            "weight": 1
-        }]
-    },
-    "transfer": {
-        "name": "transfer",
-        "threshold": 1,
-        "authorizers": [{
-            "ref": "[G] OWNER",
-            "weight": 1
-        }]
-    },
-    "manage": {
-        "name": "manage",
-        "threshold": 1,
-        "authorizers": [{
-            "ref": "[A] EVT8MGU4aKiVzqMtWi9zLpu8KuTHZWjQQrX475ycSxEkLd6aBpraX",
-            "weight": 1
-        }]
-    }
-}
-```
-For authorizer_ref:
-1. Account: `[A] EVT8MGU4aKiVzqMtWi9zLpu8KuTHZWjQQrX475ycSxEkLd6aBpraX`
-2. Owner: `[G] OWNER`
-3. Group: `[G] test-group`
-
-## Issue Tokens
-```
-{
-    "domain": "test",
-    "names": [
-        "t1",
-        "t2",
-        "t3"
-    ],
-    "owner": [
-        "EVT8MGU4aKiVzqMtWi9zLpu8KuTHZWjQQrX475ycSxEkLd6aBpraX"
-    ]
-}
-```
-
-## Create New Group
-```
-{
-    "name": "testgroup",
-    "group": {
-        "name": "testgroup",
-        "key": "EVT6MRyAjQq8ud7hVNYcfnVPJqcVpscN5So8BhtHuGYqET5GDW5CV",
-        "root": {
-            "threshold": 6,
-            "weight": 0,
-            "nodes": [
-                {
-                    "threshold": 1,
-                    "weight": 3,
-                    "nodes": [
-                        {
-                            "key": "EVT6MRyAjQq8ud7hVNYcfnVPJqcVpscN5So8BhtHuGYqET5GDW5CV",
-                            "weight": 1
-                        },
-                        {
-                            "key": "EVT8MGU4aKiVzqMtWi9zLpu8KuTHZWjQQrX475ycSxEkLd6aBpraX",
-                            "weight": 1
-                        }
-                    ]
-                },
-                {
-                    "key": "EVT8MGU4aKiVzqMtWi9zLpu8KuTHZWjQQrX475ycSxEkLd6aBpraX",
-                    "weight": 3
-                },
-                {
-                    "threshold": 1,
-                    "weight": 3,
-                    "nodes": [
-                        {
-                            "key": "EVT6MRyAjQq8ud7hVNYcfnVPJqcVpscN5So8BhtHuGYqET5GDW5CV",
-                            "weight": 1
-                        },
-                        {
-                            "key": "EVT8MGU4aKiVzqMtWi9zLpu8KuTHZWjQQrX475ycSxEkLd6aBpraX",
-                            "weight": 1
-                        }
-                    ]
-                }
-            ]
-        }
-    }
-}
-```
-
-## Update Domain
-```
-{
-    "name": "test",
-    "issue": {
-        "name": "issue",
-        "threshold": 2,
-        "authorizers": [
-            {
-                "ref": "[A] EVT8MGU4aKiVzqMtWi9zLpu8KuTHZWjQQrX475ycSxEkLd6aBpraX",
-                "weight": 1
-            },
-            {
-                "ref": "[G] testgroup",
-                "weight": 1
-            }
-        ]
-    },
-    "transfer": null,
-    "manage": null
-}
-```
-
-## Transfer Token
-```
-{
-    "domain": "test",
-    "name": "t1",
-    "to": [
-        "EVT6MRyAjQq8ud7hVNYcfnVPJqcVpscN5So8BhtHuGYqET5GDW5CV"
-    ]
 }
 ```
