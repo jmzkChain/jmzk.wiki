@@ -1,1 +1,0 @@
-See https://github.com/everitoken/evt/blob/master/docs/ABI-References.md.
