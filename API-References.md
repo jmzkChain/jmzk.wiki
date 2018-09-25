@@ -1,1 +1,0 @@
-https://github.com/everitoken/evt/blob/master/docs/API-References.md.
